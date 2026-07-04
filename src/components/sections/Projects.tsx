@@ -13,6 +13,16 @@ const projects = [
         color: '#10b981',
     },
     {
+        icon: '🧠',
+        title: 'AI Learning Platform',
+        image: '/project-student.png',
+        description:
+            'Multi-agent AI learning system that personalizes learning paths, assessments, and coding assistance using LLMs, RAG, and agent orchestration. LangGraph coordinates specialized agents for skill assessment, roadmap generation, code assistance, and recommendations.',
+        tech: ['Python', 'FastAPI', 'LangChain', 'LangGraph', 'LLaMA', 'PostgreSQL', 'ChromaDB', 'React'],
+        github: 'https://github.com/gokul03-tech/AI-Learning-Platform',
+        color: '#f59e0b',
+    },
+    {
         icon: '🔐',
         title: 'Legal Document Analyzer',
         image: '/project-legal.png',
