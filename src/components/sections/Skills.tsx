@@ -9,10 +9,10 @@ const skillCategories = [
         skills: ['Python', 'Java', 'SQL'],
     },
     {
-        title: 'Databases',
-        icon: '🗄️',
+        title: 'Databases / Cloud',
+        icon: '☁️',
         color: 'linear-gradient(135deg, #10b981, #059669)',
-        skills: ['PostgreSQL', 'MongoDB'],
+        skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'AWS'],
     },
     {
         title: 'Tools & Platforms',
@@ -24,7 +24,7 @@ const skillCategories = [
         title: 'AI / ML Concepts',
         icon: '🧠',
         color: 'linear-gradient(135deg, #ec4899, #a855f7)',
-        skills: ['MCP', 'LLMs', 'LangChain', 'RAG', 'NLP'],
+        skills: ['LLMs', 'LangChain', 'RAG', 'Agents', 'MCP'],
     },
     {
         title: 'Frameworks',
