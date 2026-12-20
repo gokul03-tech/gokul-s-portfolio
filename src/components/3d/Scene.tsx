@@ -16,8 +16,8 @@ export default function Scene() {
                 style={{ background: 'transparent' }}
             >
                 <ambientLight intensity={0.3} />
-                <pointLight position={[10, 10, 10]} intensity={0.5} color="#8b5cf6" />
-                <pointLight position={[-10, -10, 5]} intensity={0.3} color="#06b6d4" />
+                <pointLight position={[10, 10, 10]} intensity={0.5} color="#3b82f6" />
+                <pointLight position={[-10, -10, 5]} intensity={0.35} color="#0ea5e9" />
                 <ParticleField />
                 <FloatingGeometry />
                 <DNAHelix />

@@ -1,139 +1,102 @@
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { ExternalLinkIcon, GitHubIcon } from '../ui/Icons';
 
-const projects = [
+interface Project {
+    category: string;
+    title: string;
+    subtitle: string;
+    image: string;
+    description: string;
+    features: string[];
+    tech: string[];
+    github: string;
+    githubLabel: string;
+    liveDemo?: string;
+}
+
+const projects: Project[] = [
     {
-        icon: '🤖',
-        title: 'AI Code Review Agent',
-        image: '/project-codereview.png',
-        description:
-            'AI-powered system to analyze source code and generate intelligent improvement suggestions. Uses LLM-based analysis to detect logical errors, inefficiencies, and poor coding practices with a modular, scalable architecture for multi-language evaluation.',
-        tech: ['Python', 'LangChain', 'LLMs', 'APIs'],
-        github: 'https://github.com/gokul18062006/code_review_agent',
-        color: '#10b981',
-    },
-    {
-        icon: '🧠',
-        title: 'AI Learning Platform',
-        image: '/project-student.png',
-        description:
-            'Multi-agent AI learning system that personalizes learning paths, assessments, and coding assistance using LLMs, RAG, and agent orchestration. LangGraph coordinates specialized agents for skill assessment, roadmap generation, code assistance, and recommendations.',
-        tech: ['Python', 'FastAPI', 'LangChain', 'LangGraph', 'LLaMA', 'PostgreSQL', 'ChromaDB', 'React'],
-        github: 'https://github.com/gokul03-tech/AI-Learning-Platform',
-        color: '#f59e0b',
-    },
-    {
-        icon: '🔐',
-        title: 'Legal Document Analyzer',
+        category: 'Agentic Legal AI',
+        title: 'LexOrch-KG',
+        subtitle: 'Explainable Multi-Agent Legal AI Framework',
         image: '/project-legal.png',
         description:
-            'AI-based application to summarize legal documents and extract key clauses using NLP. Implements automated summarization pipelines, Named Entity Recognition (NER), and backend APIs for real-time document processing.',
-        tech: ['Python', 'NLP', 'FastAPI', 'React', 'TypeScript', 'RAG', 'LLaMA'],
-        github: 'https://github.com/gokul18062006',
-        color: '#8b5cf6',
+            'Offline legal decision-support platform engineered with a 12-agent LangGraph workflow to analyze complex legal case files and generate structured 16-section analytical reports.',
+        features: [
+            '12-agent LangGraph workflow for structured 16-section legal reasoning',
+            'Hybrid RAG combining dense retrieval (BGE-M3), BM25 lexical search, and FalkorDB graph retrieval',
+            'Reciprocal Rank Fusion (RRF) with cross-encoder reranking for precision',
+            'Trust-calibration linking generated claims directly to verbatim source excerpts',
+        ],
+        tech: ['Python', 'LangGraph', 'RAG', 'FastAPI', 'Qdrant', 'FalkorDB'],
+        github: 'https://github.com/gokul03-tech/lex-org',
+        githubLabel: 'View Code',
     },
     {
-        icon: '🛍️',
-        title: 'Artisan Connect Marketplace',
+        category: 'Computer Vision & NLP',
+        title: 'Tamil OCR',
+        subtitle: 'AI-Powered Tamil Text Extraction',
+        image: '/project-tamilocr.jpg',
+        description:
+            'End-to-end Tamil image-to-text recognition pipeline combining Tesseract OCR extraction with Sarvam AI post-processing for high-accuracy Tamil document digitization.',
+        features: [
+            'Automated image-to-text extraction pipeline built on Tesseract OCR',
+            'Sarvam AI refinement via Tamil-to-English-to-Tamil round-trip translation',
+            'Evaluated and validated across a dataset of 7,000 Tamil images',
+        ],
+        tech: ['Python', 'Tesseract OCR', 'Sarvam AI'],
+        github: 'https://github.com/gokul03-tech/tamil_text_extraction',
+        githubLabel: 'View Code',
+    },
+    {
+        category: 'EdTech & Agent Orchestration',
+        title: 'Multi-Agent AI Learning Platform',
+        subtitle: 'Personalized Learning and Assessment',
+        image: '/project-student.png',
+        description:
+            'Multi-agent AI learning system using LangGraph and LLMs to generate personalized skill assessments, adaptive study roadmaps, and interactive coding support.',
+        features: [
+            'Multi-agent orchestration with LangGraph, Ollama, and MCP',
+            'FastAPI backend with PostgreSQL & ChromaDB for learner profiling and semantic retrieval',
+            'AI-powered coding assistance, adaptive roadmaps, and Python code execution',
+        ],
+        tech: ['Python', 'LangGraph', 'FastAPI', 'Ollama', 'MCP', 'Docker', 'PostgreSQL', 'ChromaDB'],
+        github: 'https://github.com/gokul03-tech?tab=repositories',
+        githubLabel: 'GitHub Repos',
+    },
+    {
+        category: 'Full-Stack AI E-Commerce',
+        title: 'ArtisanConnect',
+        subtitle: 'AI-Powered Artisan Marketplace',
         image: '/project-artisan.png',
         description:
-            'Full-stack marketplace platform connecting artisans with customers through digital storefronts. Implemented authentication, dynamic product listings, and responsive UI to help small-scale artisans reach wider audiences.',
-        tech: ['React', 'Next.js', 'JavaScript', 'Tailwind CSS', 'MongoDB'],
-        github: 'https://github.com/gokul18062006',
-        color: '#3b82f6',
+            'Responsive e-commerce marketplace empowering local artisans with role-based storefronts, Gemini AI-generated marketing copy, and multilingual support.',
+        features: [
+            'Role-based artisan & buyer dashboards, product catalogs, and e-commerce workflows',
+            'Gemini API generating SEO-optimized descriptions with customizable tone & platform',
+            'Multilingual localization supporting more than 10 Indian languages',
+        ],
+        tech: ['React', 'FastAPI', 'Gemini API', 'Firebase'],
+        github: 'https://github.com/gokul03-tech?tab=repositories',
+        githubLabel: 'GitHub Repos',
     },
 ];
 
 const containerVariants = {
     hidden: {},
     visible: {
-        transition: { staggerChildren: 0.15 },
+        transition: { staggerChildren: 0.12 },
     },
 };
 
 const cardVariants = {
-    hidden: { opacity: 0, y: 50, rotateX: -5 },
+    hidden: { opacity: 0, y: 28 },
     visible: {
         opacity: 1,
         y: 0,
-        rotateX: 0,
-        transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as const },
+        transition: { duration: 0.5 },
     },
 };
-
-function TiltCard({ project }: { project: typeof projects[0] }) {
-    const cardRef = useRef<HTMLDivElement>(null);
-    const spotlightRef = useRef<HTMLDivElement>(null);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        const card = cardRef.current;
-        const spotlight = spotlightRef.current;
-        if (!card || !spotlight) return;
-
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -8;
-        const rotateY = ((x - centerX) / centerX) * 8;
-
-        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        spotlight.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(139, 92, 246, 0.15), transparent 60%)`;
-        spotlight.style.opacity = '1';
-    };
-
-    const handleMouseLeave = () => {
-        const card = cardRef.current;
-        const spotlight = spotlightRef.current;
-        if (!card || !spotlight) return;
-
-        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        spotlight.style.opacity = '0';
-    };
-
-    return (
-        <motion.div
-            className="project-card tilt-card"
-            ref={cardRef}
-            variants={cardVariants}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-                borderTopColor: project.color,
-            }}
-        >
-            <div className="tilt-spotlight" ref={spotlightRef} />
-            <div className="project-image-wrapper">
-                <img
-                    src={project.image}
-                    alt={project.title}
-                    className="project-image"
-                />
-            </div>
-            <h3 className="project-title">{project.title}</h3>
-            <p className="project-desc">{project.description}</p>
-            <div className="project-tech">
-                {project.tech.map((t) => (
-                    <span className="tech-badge" key={t}>
-                        {t}
-                    </span>
-                ))}
-            </div>
-            <div className="project-links">
-                <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                >
-                    ⭐ GitHub
-                </a>
-            </div>
-        </motion.div>
-    );
-}
 
 export default function Projects() {
     return (
@@ -141,15 +104,19 @@ export default function Projects() {
             <div className="container">
                 <motion.div
                     className="section-header"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.5 }}
                 >
                     <p className="section-subtitle">Projects</p>
                     <h2 className="section-title">
-                        Featured <span>Work</span>
+                        Featured <span>AI Engineering</span> Work
                     </h2>
+                    <p className="section-lead">
+                        End-to-end systems built across multi-agent orchestration, hybrid RAG,
+                        OCR refinement, and full-stack AI applications.
+                    </p>
                 </motion.div>
 
                 <motion.div
@@ -157,10 +124,70 @@ export default function Projects() {
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, margin: '-50px' }}
+                    viewport={{ once: true, margin: '-40px' }}
                 >
                     {projects.map((project) => (
-                        <TiltCard key={project.title} project={project} />
+                        <motion.article
+                            className="project-card"
+                            key={project.title}
+                            variants={cardVariants}
+                        >
+                            <div className="project-image-wrapper">
+                                <img
+                                    src={project.image}
+                                    alt={`${project.title} — ${project.subtitle}`}
+                                    className="project-image"
+                                    loading="lazy"
+                                />
+                            </div>
+
+                            <div className="project-header">
+                                <div>
+                                    <div className="project-category">{project.category}</div>
+                                    <h3 className="project-title">{project.title}</h3>
+                                </div>
+                            </div>
+
+                            <p className="project-subtitle">{project.subtitle}</p>
+                            <p className="project-desc">{project.description}</p>
+
+                            <ul className="project-features" aria-label={`${project.title} key features`}>
+                                {project.features.map((feature) => (
+                                    <li key={feature}>{feature}</li>
+                                ))}
+                            </ul>
+
+                            <div className="project-tech" aria-label="Technologies used">
+                                {project.tech.map((tech) => (
+                                    <span className="tech-badge" key={tech}>
+                                        {tech}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <div className="project-links">
+                                <a
+                                    href={project.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="project-link primary"
+                                >
+                                    <GitHubIcon size={16} />
+                                    <span>{project.githubLabel}</span>
+                                </a>
+                                {project.liveDemo && (
+                                    <a
+                                        href={project.liveDemo}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="project-link"
+                                    >
+                                        <ExternalLinkIcon size={15} />
+                                        <span>Live Demo</span>
+                                    </a>
+                                )}
+                            </div>
+                        </motion.article>
                     ))}
                 </motion.div>
             </div>

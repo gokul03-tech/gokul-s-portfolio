@@ -1,21 +1,29 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from '../ui/Icons';
 
 const navLinks = [
-    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
     { label: 'Skills', href: '#skills' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
+    { label: 'Achievements', href: '#achievements' },
     { label: 'Certifications', href: '#certifications' },
+    { label: 'About', href: '#about' },
+    { label: 'GitHub', href: '#github' },
     { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+interface NavbarProps {
+    theme: 'dark' | 'light';
+    onToggleTheme: () => void;
+}
+
+export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
+        const handleScroll = () => setScrolled(window.scrollY > 40);
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -30,51 +38,76 @@ export default function Navbar() {
     return (
         <motion.nav
             className={`navbar ${scrolled ? 'scrolled' : ''}`}
-            initial={{ y: -80, opacity: 0 }}
+            initial={{ y: -60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.5 }}
         >
             <div className="navbar-inner">
-                <ul className={`navbar-links ${mobileOpen ? 'open' : ''}`}>
-                    {navLinks.map((link) => (
-                        <li key={link.href}>
-                            <a
-                                href={link.href}
-                                onClick={(e) => handleLinkClick(e, link.href)}
-                            >
-                                {link.label}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-
-                <button
-                    className="mobile-menu-btn"
-                    onClick={() => setMobileOpen(!mobileOpen)}
-                    aria-label="Toggle menu"
+                <a
+                    href="#hero"
+                    className="navbar-logo"
+                    onClick={(e) => handleLinkClick(e, '#hero')}
                 >
-                    <AnimatePresence mode="wait">
-                        {mobileOpen ? (
-                            <motion.span
-                                key="close"
-                                initial={{ rotate: -90, opacity: 0 }}
-                                animate={{ rotate: 0, opacity: 1 }}
-                                exit={{ rotate: 90, opacity: 0 }}
-                            >
-                                ✕
-                            </motion.span>
-                        ) : (
-                            <motion.span
-                                key="menu"
-                                initial={{ rotate: 90, opacity: 0 }}
-                                animate={{ rotate: 0, opacity: 1 }}
-                                exit={{ rotate: -90, opacity: 0 }}
-                            >
-                                ☰
-                            </motion.span>
-                        )}
-                    </AnimatePresence>
-                </button>
+                    <span className="navbar-logo-mark">GP</span>
+                    <span>Gokul P</span>
+                </a>
+
+                <div className="navbar-right">
+                    <ul className={`navbar-links ${mobileOpen ? 'open' : ''}`}>
+                        {navLinks.map((link) => (
+                            <li key={link.href}>
+                                <a
+                                    href={link.href}
+                                    onClick={(e) => handleLinkClick(e, link.href)}
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <button
+                        type="button"
+                        className="theme-toggle-btn"
+                        onClick={onToggleTheme}
+                        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                        title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                    >
+                        {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+                    </button>
+
+                    <button
+                        type="button"
+                        className="mobile-menu-btn"
+                        onClick={() => setMobileOpen((prev) => !prev)}
+                        aria-label="Toggle navigation menu"
+                        aria-expanded={mobileOpen}
+                    >
+                        <AnimatePresence mode="wait">
+                            {mobileOpen ? (
+                                <motion.span
+                                    key="close"
+                                    initial={{ rotate: -90, opacity: 0 }}
+                                    animate={{ rotate: 0, opacity: 1 }}
+                                    exit={{ rotate: 90, opacity: 0 }}
+                                    style={{ display: 'inline-flex' }}
+                                >
+                                    <CloseIcon size={20} />
+                                </motion.span>
+                            ) : (
+                                <motion.span
+                                    key="menu"
+                                    initial={{ rotate: 90, opacity: 0 }}
+                                    animate={{ rotate: 0, opacity: 1 }}
+                                    exit={{ rotate: -90, opacity: 0 }}
+                                    style={{ display: 'inline-flex' }}
+                                >
+                                    <MenuIcon size={20} />
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                    </button>
+                </div>
             </div>
         </motion.nav>
     );

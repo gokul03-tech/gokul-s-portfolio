@@ -1,40 +1,43 @@
-import { useRef, useMemo, useEffect } from 'react';
+import { useRef, useState, useMemo, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const PARTICLE_COUNT = 600;
+const PARTICLE_COUNT = 420;
 
 export default function ParticleField() {
     const meshRef = useRef<THREE.Points>(null);
     const mouseRef = useRef({ x: 0, y: 0 });
 
-    const [positions, colors] = useMemo(() => {
+    const [positions] = useState(() => {
         const pos = new Float32Array(PARTICLE_COUNT * 3);
-        const col = new Float32Array(PARTICLE_COUNT * 3);
-
         for (let i = 0; i < PARTICLE_COUNT; i++) {
             pos[i * 3] = (Math.random() - 0.5) * 30;
             pos[i * 3 + 1] = (Math.random() - 0.5) * 30;
             pos[i * 3 + 2] = (Math.random() - 0.5) * 20;
+        }
+        return pos;
+    });
 
+    const [colors] = useState(() => {
+        const col = new Float32Array(PARTICLE_COUNT * 3);
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
             const colorChoice = Math.random();
             if (colorChoice < 0.33) {
-                col[i * 3] = 0.545;
-                col[i * 3 + 1] = 0.361;
-                col[i * 3 + 2] = 0.965;
-            } else if (colorChoice < 0.66) {
                 col[i * 3] = 0.231;
                 col[i * 3 + 1] = 0.510;
                 col[i * 3 + 2] = 0.965;
+            } else if (colorChoice < 0.66) {
+                col[i * 3] = 0.376;
+                col[i * 3 + 1] = 0.647;
+                col[i * 3 + 2] = 0.980;
             } else {
-                col[i * 3] = 0.024;
-                col[i * 3 + 1] = 0.714;
-                col[i * 3 + 2] = 0.831;
+                col[i * 3] = 0.055;
+                col[i * 3 + 1] = 0.647;
+                col[i * 3 + 2] = 0.914;
             }
         }
-
-        return [pos, col];
-    }, []);
+        return col;
+    });
 
     const geometry = useMemo(() => {
         const geo = new THREE.BufferGeometry();

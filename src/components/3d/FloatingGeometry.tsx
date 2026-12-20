@@ -57,7 +57,7 @@ export default function FloatingGeometry() {
         <group>
             <FloatingShape
                 position={[-5, 3, -5]}
-                color="#8b5cf6"
+                color="#3b82f6"
                 speed={0.5}
                 scale={1.5}
                 shape="icosahedron"
@@ -78,14 +78,14 @@ export default function FloatingGeometry() {
             />
             <FloatingShape
                 position={[4, 4, -10]}
-                color="#ec4899"
+                color="#38bdf8"
                 speed={0.6}
                 scale={0.9}
                 shape="dodecahedron"
             />
             <FloatingShape
                 position={[0, -5, -7]}
-                color="#8b5cf6"
+                color="#3b82f6"
                 speed={0.3}
                 scale={0.7}
                 shape="icosahedron"

@@ -1,74 +1,60 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+    BrainIcon,
+    CodeIcon,
+    CpuIcon,
+    DatabaseIcon,
+    ServerIcon,
+    SparklesIcon,
+    TerminalIcon,
+} from '../ui/Icons';
 
-const skillCategories = [
+interface SkillCategory {
+    title: string;
+    icon: ReactNode;
+    skills: string[];
+}
+
+const skillCategories: SkillCategory[] = [
     {
         title: 'Programming',
-        icon: '💻',
-        color: 'linear-gradient(135deg, #3b82f6, #6366f1)',
-        skills: ['Python', 'Java', 'SQL'],
+        icon: <CodeIcon size={20} />,
+        skills: ['Python', 'SQL', 'Java'],
     },
     {
-        title: 'Databases / Cloud',
-        icon: '☁️',
-        color: 'linear-gradient(135deg, #10b981, #059669)',
-        skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'AWS'],
+        title: 'Machine Learning',
+        icon: <CpuIcon size={20} />,
+        skills: ['Scikit-learn', 'Regression', 'Classification', 'EDA'],
+    },
+    {
+        title: 'Deep Learning',
+        icon: <BrainIcon size={20} />,
+        skills: ['CNN', 'ANN', 'NLP', 'Transformers'],
+    },
+    {
+        title: 'Generative AI',
+        icon: <SparklesIcon size={20} />,
+        skills: ['LLMs', 'RAG', 'LangChain', 'LangGraph', 'MCP'],
+    },
+    {
+        title: 'Backend & Web',
+        icon: <ServerIcon size={20} />,
+        skills: ['FastAPI', 'REST APIs', 'React.js', 'Vite', 'Tailwind CSS'],
+    },
+    {
+        title: 'Databases',
+        icon: <DatabaseIcon size={20} />,
+        skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Qdrant', 'ChromaDB', 'Firebase'],
     },
     {
         title: 'Tools & Platforms',
-        icon: '🛠️',
-        color: 'linear-gradient(135deg, #f59e0b, #d97706)',
-        skills: ['Git', 'GitHub', 'Docker', 'Power BI', 'Postman', 'VS Code'],
-    },
-    {
-        title: 'AI / ML Concepts',
-        icon: '🧠',
-        color: 'linear-gradient(135deg, #ec4899, #a855f7)',
-        skills: ['LLMs', 'LangChain', 'RAG', 'Agents', 'MCP'],
-    },
-    {
-        title: 'Frameworks',
-        icon: '⚡',
-        color: 'linear-gradient(135deg, #eab308, #f97316)',
-        skills: ['React.js', 'FastAPI'],
-    },
-    {
-        title: 'Soft Skills',
-        icon: '🤝',
-        color: 'linear-gradient(135deg, #06b6d4, #0ea5e9)',
-        skills: ['Problem Solving', 'Communication', 'Team Collaboration'],
+        icon: <TerminalIcon size={20} />,
+        skills: ['Git', 'Docker', 'AWS', 'Postman', 'Ollama', 'Tesseract OCR', 'FalkorDB', 'Render'],
     },
 ];
 
 const filterTabs = ['All', ...skillCategories.map((c) => c.title)];
-
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: { staggerChildren: 0.1 },
-    },
-};
-
-const cardVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: { duration: 0.5 },
-    },
-    exit: {
-        opacity: 0,
-        scale: 0.9,
-        y: 20,
-        transition: { duration: 0.3 },
-    },
-};
-
-const pillVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1 },
-};
 
 export default function Skills() {
     const [activeFilter, setActiveFilter] = useState('All');
@@ -83,80 +69,62 @@ export default function Skills() {
             <div className="container">
                 <motion.div
                     className="section-header"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.5 }}
                 >
-                    <p className="section-subtitle">Skills & Tools</p>
+                    <p className="section-subtitle">Technical Skills</p>
                     <h2 className="section-title">
-                        My <span>Technical</span> Arsenal
+                        Structured <span>Tech Stack</span>
                     </h2>
+                    <p className="section-lead">
+                        Core languages, ML/DL foundations, generative AI frameworks, and production tooling.
+                    </p>
                 </motion.div>
 
-                {/* Filter Tabs */}
-                <div className="skill-filter-tabs">
+                <div className="skill-filter-tabs" role="tablist" aria-label="Skill categories">
                     {filterTabs.map((tab) => (
                         <button
+                            type="button"
                             key={tab}
+                            role="tab"
+                            aria-selected={activeFilter === tab}
                             className={`skill-filter-tab ${activeFilter === tab ? 'active' : ''}`}
                             onClick={() => setActiveFilter(tab)}
                         >
                             {tab}
-                            {activeFilter === tab && (
-                                <motion.div
-                                    className="skill-filter-indicator"
-                                    layoutId="skillFilterIndicator"
-                                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                                />
-                            )}
                         </button>
                     ))}
                 </div>
 
-                <motion.div
-                    className="skills-grid"
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: '-50px' }}
-                >
+                <div className="skills-grid">
                     <AnimatePresence mode="popLayout">
                         {filteredCategories.map((category) => (
                             <motion.div
                                 className="skill-category"
                                 key={category.title}
-                                variants={cardVariants}
-                                initial="hidden"
-                                animate="visible"
-                                exit="exit"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.96 }}
+                                transition={{ duration: 0.3 }}
                                 layout
                             >
                                 <div className="skill-category-header">
-                                    <div className="skill-category-icon" style={{ background: category.color }}>{category.icon}</div>
+                                    <div className="skill-category-icon">{category.icon}</div>
                                     <h3 className="skill-category-title">{category.title}</h3>
                                 </div>
-                                <motion.div
-                                    className="skill-items"
-                                    variants={containerVariants}
-                                    initial="hidden"
-                                    animate="visible"
-                                >
+                                <div className="skill-items">
                                     {category.skills.map((skill) => (
-                                        <motion.span
-                                            className="skill-pill"
-                                            key={skill}
-                                            variants={pillVariants}
-                                            whileHover={{ scale: 1.08, y: -3 }}
-                                        >
+                                        <span className="skill-pill" key={skill}>
                                             {skill}
-                                        </motion.span>
+                                        </span>
                                     ))}
-                                </motion.div>
+                                </div>
                             </motion.div>
                         ))}
                     </AnimatePresence>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

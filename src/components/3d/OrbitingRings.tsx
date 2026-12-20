@@ -61,7 +61,7 @@ function GlowCore() {
         <mesh ref={meshRef}>
             <sphereGeometry args={[0.2, 32, 32]} />
             <meshBasicMaterial
-                color="#8b5cf6"
+                color="#3b82f6"
                 transparent
                 opacity={0.4}
                 blending={THREE.AdditiveBlending}
@@ -78,7 +78,7 @@ export default function OrbitingRings() {
                 <OrbitRing
                     radius={1.2}
                     speed={0.6}
-                    color="#8b5cf6"
+                    color="#3b82f6"
                     tilt={[0.5, 0, 0]}
                 />
                 <OrbitRing

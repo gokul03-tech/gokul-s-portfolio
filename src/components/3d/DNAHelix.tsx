@@ -79,7 +79,7 @@ export default function DNAHelix() {
             <points ref={group1Ref} geometry={geo1}>
                 <pointsMaterial
                     size={0.06}
-                    color="#8b5cf6"
+                    color="#3b82f6"
                     transparent
                     opacity={0.8}
                     sizeAttenuation

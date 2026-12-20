@@ -1,47 +1,36 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { BriefcaseIcon, CalendarIcon } from '../ui/Icons';
 
 const experiences = [
     {
         company: 'Edify Techno Solutions',
-        role: 'Data Science & Data Analysis Intern',
-        period: 'Jun 2025 – Jul 2025',
+        role: 'Data Science and Data Analysis Intern',
+        period: 'Jun 2024 – Jul 2024',
         description:
-            'Analyzed real-world datasets and developed interactive dashboards using Python and Power BI. Delivered actionable insights to support data-driven decision-making.',
-        highlights: [
-            'Analyzed real-world datasets and built interactive dashboards',
-            'Created visualizations with Python and Power BI',
-            'Delivered actionable insights for data-driven decisions',
-            'Applied data cleaning and processing pipelines',
+            'Analyzed real-world datasets and built interactive dashboards using Python and Power BI to translate raw operational data into clear, actionable business insights.',
+        responsibilities: [
+            'Analyzed real-world datasets and built interactive dashboards using Python and Power BI',
+            'Generated actionable insights to support data-driven business decisions',
+            'Executed data cleaning, exploratory data analysis (EDA), and KPI reporting',
+            'Structured recurring analytical views for stakeholder review and decision support',
         ],
     },
 ];
 
-const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
 export default function Experience() {
-    const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-
-    const toggleExpand = (index: number) => {
-        setExpandedIndex(expandedIndex === index ? null : index);
-    };
-
     return (
         <section className="section" id="experience">
             <div className="container">
                 <motion.div
                     className="section-header"
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.5 }}
                 >
                     <p className="section-subtitle">Experience</p>
                     <h2 className="section-title">
-                        My <span>Professional</span> Journey
+                        Professional <span>Timeline</span>
                     </h2>
                 </motion.div>
 
@@ -50,59 +39,39 @@ export default function Experience() {
                         <motion.div
                             className="timeline-item"
                             key={exp.company}
-                            variants={itemVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, margin: '-50px' }}
-                            transition={{ delay: index * 0.2 }}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-60px' }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
                         >
-                            <div
-                                className={`timeline-content ${expandedIndex === index ? 'expanded' : ''}`}
-                                onClick={() => toggleExpand(index)}
-                                role="button"
-                                tabIndex={0}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') toggleExpand(index);
-                                }}
-                            >
-                                <h3 className="timeline-company">{exp.company}</h3>
-                                <p className="timeline-role">{exp.role}</p>
-                                <p className="timeline-date">📅 {exp.period}</p>
+                            <div className="timeline-dot" aria-hidden="true" />
+                            <div className="timeline-content">
+                                <div className="timeline-header">
+                                    <div>
+                                        <h3 className="timeline-company">{exp.company}</h3>
+                                        <p className="timeline-role">
+                                            <BriefcaseIcon
+                                                size={15}
+                                                style={{ verticalAlign: '-2px', marginRight: 6 }}
+                                            />
+                                            {exp.role}
+                                        </p>
+                                    </div>
+                                    <span className="timeline-date">
+                                        <CalendarIcon size={14} />
+                                        <span>{exp.period}</span>
+                                    </span>
+                                </div>
+
                                 <p className="timeline-desc">{exp.description}</p>
 
-                                <AnimatePresence>
-                                    {expandedIndex === index && (
-                                        <motion.div
-                                            className="timeline-highlights"
-                                            initial={{ height: 0, opacity: 0 }}
-                                            animate={{ height: 'auto', opacity: 1 }}
-                                            exit={{ height: 0, opacity: 0 }}
-                                            transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                                        >
-                                            <div className="highlights-label">Key Highlights</div>
-                                            <ul className="highlights-list">
-                                                {exp.highlights.map((h) => (
-                                                    <motion.li
-                                                        key={h}
-                                                        initial={{ opacity: 0, x: -10 }}
-                                                        animate={{ opacity: 1, x: 0 }}
-                                                        transition={{ delay: 0.1 }}
-                                                    >
-                                                        {h}
-                                                    </motion.li>
-                                                ))}
-                                            </ul>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-
-                                <div className="timeline-expand-hint">
-                                    {expandedIndex === index ? '▲ Collapse' : '▼ Click to expand'}
-                                </div>
+                                <div className="highlights-label">Responsibilities &amp; Impact</div>
+                                <ul className="highlights-list">
+                                    {exp.responsibilities.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
                             </div>
-                            <div className="timeline-dot" />
-                            {/* Spacer for grid */}
-                            <div />
                         </motion.div>
                     ))}
                 </div>

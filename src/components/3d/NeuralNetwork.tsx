@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -9,7 +9,7 @@ export default function NeuralNetwork() {
     const pointsRef = useRef<THREE.Points>(null);
     const linesRef = useRef<THREE.LineSegments>(null);
 
-    const nodePositions = useMemo(() => {
+    const [nodePositions] = useState(() => {
         const pos = new Float32Array(NODE_COUNT * 3);
         for (let i = 0; i < NODE_COUNT; i++) {
             pos[i * 3] = (Math.random() - 0.5) * 6;
@@ -17,7 +17,7 @@ export default function NeuralNetwork() {
             pos[i * 3 + 2] = (Math.random() - 0.5) * 4;
         }
         return pos;
-    }, []);
+    });
 
     const linePositions = useMemo(() => {
         const connections: number[] = [];
@@ -67,7 +67,7 @@ export default function NeuralNetwork() {
             <points ref={pointsRef} geometry={nodeGeo}>
                 <pointsMaterial
                     size={0.1}
-                    color="#ec4899"
+                    color="#38bdf8"
                     transparent
                     opacity={0.7}
                     sizeAttenuation
@@ -77,9 +77,9 @@ export default function NeuralNetwork() {
             </points>
             <lineSegments ref={linesRef} geometry={lineGeo}>
                 <lineBasicMaterial
-                    color="#8b5cf6"
+                    color="#3b82f6"
                     transparent
-                    opacity={0.08}
+                    opacity={0.1}
                     blending={THREE.AdditiveBlending}
                     depthWrite={false}
                 />
